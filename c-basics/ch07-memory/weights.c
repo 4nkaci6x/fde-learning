@@ -14,15 +14,28 @@ int main(void) {
         printf("Out of memory\n");
         return 1;
     }
-
+	int result;
     int w = 0;
-    while (scanf("%d", &w) == 1) {
+    while ((result = scanf("%d", &w)) == 1) {
         if (!push_weight(&weights, &count, &capacity, w)) {
-			printf("Out of memory\n");
+			fprintf(stderr, "Out of memory\n");
 			free(weights);
-			weights = NULL;
 			return 1;
         }
+    }
+
+	/* Why did the loop stop? Anything but EOF means bad data. */
+    if (result != EOF) {
+        char word[32];
+        if (scanf("%31s", word) == 1) {
+            fprintf(stderr, "error: bad weight \"%s\" after %d good %s; "
+                            "night is incomplete\n",
+                    word, count, count == 1 ? "weight" : "weights");
+        } else {
+            fprintf(stderr, "error: could not read the bad value\n");
+        }
+        free(weights);
+        return 1;
     }
 
     int lightest = 0;
@@ -35,7 +48,6 @@ int main(void) {
 		printf("No weights\n");
 	}
 	free(weights);
-	weights = NULL;
     return 0;
 }
 
