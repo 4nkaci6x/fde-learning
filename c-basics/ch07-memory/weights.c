@@ -11,7 +11,7 @@ int main(void) {
     int count = 0;
     int *weights = malloc(capacity * sizeof *weights);
     if (weights == NULL) {
-        printf("Out of memory\n");
+        fprintf(stderr, "Out of memory\n");
         return 1;
     }
 	int result;
