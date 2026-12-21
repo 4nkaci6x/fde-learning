@@ -16,22 +16,22 @@ function formatDollars(cents) {
 function plural(count, one, many) {
   return count === 1 ? one : many;
 }
-// subtotal. Loop over the order and add priceCents * qty
+// subtotalCents. Loop over the order and add priceCents * qty
 // (let, starting at 0, like waitingGuests in Build 1).
 let subtotalCents = 0;
 for (const item of order) {
   const { priceCents, qty } = item;
   subtotalCents += priceCents * qty;
 }
-// tip. subtotal * tipPercent / 100 is usually NOT a whole number,
+// tip. subtotalCents * tipPercent / 100 is usually NOT a whole number,
 // so wrap it in Math.round(...) to get whole cents.
 const tipCents = Math.round((subtotalCents * tipPercent) / 100);
-// total = subtotal + tip
+// totalCents = subtotalCents + tipCents
 const totalCents = subtotalCents + tipCents;
 // each guest's share. JavaScript has no integer division:
 // Math.floor(...) drops the decimal, like C's int division.
 const eachCents = Math.floor(totalCents / guests);
-// leftover cents = what's left after everyone pays the same.
+// leftoverCents = what's left after everyone pays the same.
 // % works just like in C.
 const leftoverCents = totalCents % guests;
 
