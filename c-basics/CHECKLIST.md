@@ -1,6 +1,6 @@
 # My pre-commit checklist
 
-My own mistakes from C Basics chapters 1–6, turned into checks. Run through
+My own mistakes from C Basics chapters 1–7, turned into checks. Run through
 this before every commit. A line gets added each time a mistake repeats.
 
 ## Output
@@ -18,6 +18,10 @@ this before every commit. A line gets added each time a mistake repeats.
 - [ ] After copy-paste, every name was changed (`bill == -1` vs `people == -1`)
 - [ ] Functions compute, callers print (`max_index` in ch 5, `pallet_summary` in ch 6)
 - [ ] Pointer walks check the boundary first: `end > s && *(end - 1) ...`
+- [ ] Every `malloc` has exactly one `free`, on every exit path, failures included
+- [ ] `realloc` goes into a temporary pointer; sizes and counts are updated only after it succeeds
+- [ ] Inner blocks are freed before the array that holds them
+- [ ] Every output parameter is written before `return true` (missed in `extremes.c`)
 
 ## Tests
 
@@ -30,7 +34,8 @@ this before every commit. A line gets added each time a mistake repeats.
 
 ## Build and repo
 
-- [ ] `gcc -Wall -Wextra -std=c17 file.c -o build/file` with **zero warnings**
+- [ ] `gcc -Wall -Wextra -std=c23 file.c -o build/file && ./build/file` with **zero warnings** (the `&&` means a stale build never runs: missed in ch 6 P1)
+- [ ] Programs that read until EOF are tested with piped input, not the keyboard
 - [ ] Nothing from `build/`, no `.exe`, no `.env` in `git status`
 - [ ] Commit message: present tense, about 50 characters, says what changed
 - [ ] No leftover `// TODO` or debug `printf`s
