@@ -5,3 +5,8 @@
 .DS_Store
 Thumbs.db
 build/
+practice/
+node_modules/
+.venv/
+__pycache__/
+*.tfstate*
