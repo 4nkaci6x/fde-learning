@@ -1,0 +1,1 @@
+2026-12-22 | REPO-1, JS-1.4 | tidied the repo; split 4 URLs into parts; built a server that answers 200, 404 and 500 | learned: localhost means the computer making the request | next: Build 3, TRIAGE.md
