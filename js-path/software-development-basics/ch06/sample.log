@@ -1,0 +1,17 @@
+> order-ahead@1.0.0 start
+> node server.js
+
+Server running on http://localhost:3000
+GET /
+GET /api/menu
+POST /api/orders
+GET /api/menu
+GET
+GET /api/orders
+POST /api/orders
+GET /api/menu
+#### disk full ####
+GET /
+POST /api/orders
+GET /api/menu
+ERROR /data/kc.db is locked
