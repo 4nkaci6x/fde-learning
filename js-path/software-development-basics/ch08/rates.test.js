@@ -21,3 +21,23 @@ test('a weight of 500 costs 4500', () => {
 test('a weight of 501 costs 18000', () => {
   assert.equal(shippingCents('501'), 18000);
 });
+
+test('a blank weight is refused', () => {
+  assert.throws(() => shippingCents(''), /weight/);
+});
+
+test('a multiple blank weight is refused', () => {
+  assert.throws(() => shippingCents('   '), /weight/);
+});
+
+test('a non-numeric weight is refused', () => {
+  assert.throws(() => shippingCents('abc'), /weight/);
+});
+
+test('a negative weight is refused', () => {
+  assert.throws(() => shippingCents('-5'), /weight/);
+});
+
+test('a zero weight is refused', () => {
+  assert.throws(() => shippingCents('0'), /weight/);
+});
