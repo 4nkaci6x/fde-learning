@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juniper takeout</title>
+  <style>
+    body { font-family: system-ui, sans-serif; font-size: 18px; max-width: 28rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin: 1rem 0; }
+    input, select, button { font: inherit; padding: 0.5rem; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Juniper takeout</h1>
+  <form id="order-form">
+    <label>Name <input id="customer" required></label>
+    <label>Dish <select id="dish"></select></label>
+    <label>How many <input id="quantity" type="number" min="1" max="20" value="1"></label>
+    <label>Tip
+      <select id="tip">
+        <option value="0">No tip</option>
+        <option value="200">$2.00</option>
+        <option value="500">$5.00</option>
+      </select>
+    </label>
+    <button>Place order</button>
+  </form>
+  <p id="message" aria-live="polite"></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
