@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkOrder, findDish, orderTotalCents } from '../rules.js';
+import {
+  checkOrder,
+  findDish,
+  orderTotalCents,
+  pickupMinutes
+} from '../rules.js';
 
 const menu = [
   { id: 1, name: 'Burger', price_cents: 1200 },
@@ -47,4 +52,13 @@ test('checkOrder refuses a non-numeric tip', () => {
     checkOrder(order, menu),
     'Tip must be 0 or more, in whole cents.'
   );
+});
+
+test('pickupMinutes counts items still to be made', () => {
+  const orders = [
+    { quantity: 2, done: true },
+    { quantity: 1, done: false },
+    { quantity: 3, done: false }
+  ];
+  assert.equal(pickupMinutes(orders), 27);
 });

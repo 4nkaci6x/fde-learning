@@ -1,6 +1,11 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { checkOrder, findDish, orderTotalCents } from './rules.js';
+import {
+  checkOrder,
+  findDish,
+  orderTotalCents,
+  pickupMinutes
+} from './rules.js';
 import { addOrder, listOrders, menu } from './store.js';
 
 const PORT = 3000;
@@ -32,6 +37,7 @@ function placeOrder(res, order) {
     return;
   }
 
+  const minutes = pickupMinutes(listOrders());
   const dish = findDish(menu, order.dish_id);
   const total = orderTotalCents(dish, order.quantity, order.tip_cents);
   const saved = addOrder({
@@ -40,13 +46,13 @@ function placeOrder(res, order) {
     quantity: order.quantity,
     total_cents: total
   });
-
   sendJson(res, 201, {
     id: saved.id,
     customer: saved.customer,
     dish: saved.dish,
     quantity: saved.quantity,
-    total_cents: saved.total_cents
+    total_cents: saved.total_cents,
+    pickup_minutes: minutes
   });
 }
 

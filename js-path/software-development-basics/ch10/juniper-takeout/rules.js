@@ -35,3 +35,16 @@ export function checkOrder(order, menu) {
 export function orderTotalCents(dish, quantity, tipCents) {
   return dish.price_cents * quantity + tipCents;
 }
+
+// Minutes until a new order is ready: 15, plus 3 for every item still to be made.
+export function pickupMinutes(orders) {
+  let items = 0;
+
+  for (const order of orders) {
+    if (order.done) {
+      continue;
+    }
+    items += order.quantity;
+  }
+  return 15 + items * 3;
+}

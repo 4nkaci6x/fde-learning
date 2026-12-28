@@ -40,5 +40,6 @@ form.addEventListener('submit', async event => {
   }
   message.textContent =
     `Thanks, ${result.customer}! Order #${result.id}: ` +
-    `${result.quantity} x ${result.dish}, ${formatDollars(result.total_cents)}.`;
+    `${result.quantity} x ${result.dish}, ${formatDollars(result.total_cents)}.` +
+    ` Ready in ${result.pickup_minutes} minutes.`;
 });
